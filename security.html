@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#12372d">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="Quote Rescue pilot security and data-flow overview: the Gmail workflow runs in your own Google account.">
+    <link rel="canonical" href="https://huaiyu9394.github.io/security.html">
+    <title>Security &amp; data flow — Quote Rescue</title>
+    <style>
+      :root{--forest:#12372d;--lime:#c8e86b;--cream:#f6f1e7;--muted:#586b63;--line:rgba(23,52,43,.15);--sans:"Avenir Next","Segoe UI",Arial,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;color-scheme:light}*{box-sizing:border-box}body{margin:0;color:#17342b;background:#fffdf8;font:16px/1.7 var(--sans)}a{color:inherit}.wrap{width:min(850px,calc(100% - 36px));margin:auto}header{color:#fff;background:var(--forest)}nav{height:68px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;text-decoration:none}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;color:var(--forest);background:var(--lime);font-size:19px}.navlink{font-size:14px;font-weight:700;color:rgba(255,255,255,.8);text-decoration:none}main{padding:72px 0 90px}h1{margin:0 0 12px;font:500 clamp(42px,6vw,62px)/1.05 var(--serif);letter-spacing:-.04em}.updated{color:var(--muted);font-size:13px}h2{margin:40px 0 12px;font:600 28px/1.2 var(--serif);letter-spacing:-.02em}p,li{color:#3f554c}li{margin:8px 0}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}.flow div{padding:18px;background:var(--forest);color:#fff;border-radius:14px;font-weight:700}.flow span{display:block;color:var(--lime);font-size:12px;margin-bottom:6px}.note{margin-top:40px;padding:22px;background:var(--cream);border:1px solid var(--line);border-radius:16px;font-size:14px}footer{margin-top:65px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}footer a{margin-right:16px}@media(max-width:680px){.flow{grid-template-columns:1fr 1fr}}
+    </style>
+  </head>
+  <body>
+    <header><nav class="wrap"><a class="brand" href="/"><span class="mark" aria-hidden="true">✉</span> Quote Rescue</a><a class="navlink" href="/">Back to website</a></nav></header>
+    <main class="wrap">
+      <h1>Security &amp; data flow</h1><p class="updated">Last updated: 22 December 2026</p>
+      <p>Quote Rescue is a done-with-you Gmail follow-up workflow for commercial cleaning companies. This page explains where the pilot runs, what it can access, and its current limits.</p>
+      <h2>Where the workflow runs</h2>
+      <div class="flow"><div><span>1 · YOUR ACCOUNT</span>You install the Apps Script in your own Google account.</div><div><span>2 · YOUR LABEL</span>You choose a sent proposal thread and apply the approved label.</div><div><span>3 · YOUR GMAIL</span>The script sends approved follow-ups from the same mailbox and thread.</div><div><span>4 · YOUR CONTROL</span>A buyer reply stops follow-up; removing the label also stops tracking.</div></div>
+      <p>We do not need your Gmail password. The workflow uses Google Apps Script authorization granted to the account owner. During the pilot, the client controls the script, labels, content and trigger inside their own account.</p>
+      <h2>What the script can access</h2>
+      <ul><li>Gmail: read the labelled threads, send replies in those threads, apply labels and send the owner an internal notification.</li><li>Google account profile: identify the signed-in owner so the alert can be sent to the same account.</li><li>Script properties: store per-thread workflow state such as follow-ups sent and reply status.</li><li>Time-driven triggers: check for replies and send follow-ups on the approved schedule.</li></ul>
+      <p>The Google consent screen may describe broad Gmail access because Apps Script does not offer a narrower “labelled threads only” scope. The script code is intentionally limited to the workflow described here, but customers should review it before authorising it.</p>
+      <h2>What Quote Rescue does not do</h2>
+      <ul><li>No auto-negotiation, pricing changes, discounts, legal commitments or contract acceptance.</li><li>No guarantee of sales, replies, revenue or savings.</li><li>No Microsoft 365 automation in this first version.</li><li>No claim that this internal-use script has completed a Google marketplace security audit.</li></ul>
+      <h2>Stopping and removing access</h2>
+      <p>The owner can remove the tracking label to stop an individual thread immediately, remove all triggers with the stop function, or delete or uninstall the Apps Script project. Google account permissions can also be reviewed and revoked from the Google Account connections page.</p>
+      <h2>Passwords and payment data</h2>
+      <p>Do not email mailbox passwords, one-time verification codes, full card numbers or identity documents unless we have agreed a secure transfer method. Pilot payments are handled through a Stripe-hosted page. Do not send card details in email.</p>
+      <h2>Pilot status and contact</h2>
+      <p>The first Gmail pilot is an early product. Setup and quality checks are handled with each client before activation. Questions about security or data handling can be sent to <a href="mailto:quoterescue.hk@gmail.com">quoterescue.hk@gmail.com</a>.</p>
+      <div class="note"><strong>Quote Rescue</strong><br>21st Floor, CMA Building, 64 Connaught Road Central, Hong Kong<br>Email: quoterescue.hk@gmail.com</div>
+      <footer><a href="/">Home</a><a href="/privacy.html">Privacy notice</a><a href="/terms.html">Terms of service</a></footer>
+    </main>
+  </body>
+</html>
